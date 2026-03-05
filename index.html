@@ -1,0 +1,450 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026马年运势全景测试</title>
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #f0f9ff 0%, #fce7f3 100%);
+    min-height: 100vh;
+    color: #333;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 24px;
+    padding: 35px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+    backdrop-filter: blur(10px);
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 26px;
+    color: #db2777;
+    margin: 0 0 6px;
+  }
+
+  .title-desc {
+    text-align: center;
+    color: #999;
+    font-size: 15px;
+    margin-bottom: 35px;
+  }
+
+  .section {
+    margin: 40px 0;
+  }
+
+  .section h2 {
+    font-size: 20px;
+    color: #db2777;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f9a8d4;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .item {
+    margin: 18px 0;
+    padding: 16px;
+    border-radius: 14px;
+    transition: all 0.3s;
+  }
+
+  .item.error {
+    background: #fef2f2;
+  }
+
+  .q {
+    font-weight: 500;
+    margin-bottom: 12px;
+    color: #333;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .q .star {
+    color: #ff4d4f;
+    font-weight: bold;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  label {
+    cursor: pointer;
+    padding: 8px 10px;
+    border-radius: 8px;
+    transition: 0.2s;
+    font-size: 15px;
+  }
+
+  label:hover {
+    background: #fdf4ff;
+  }
+
+  input[type="radio"] {
+    accent-color: #db2777;
+    margin-right: 10px;
+    transform: scale(1.1);
+  }
+
+  button {
+    display: block;
+    margin: 45px auto;
+    padding: 14px 34px;
+    font-size: 16px;
+    background: linear-gradient(135deg, #3b82f6 0%, #ec4899 100%);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(236, 72, 153, 0.25);
+    transition: 0.3s;
+    font-weight: 500;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(236, 72, 153, 0.35);
+  }
+
+  /* 结果区域 */
+  #result {
+    margin-top: 30px;
+    padding: 30px;
+    background: linear-gradient(to right, #fdf4ff, #f0f9ff);
+    border-radius: 20px;
+    text-align: center;
+    display: none;
+  }
+
+  .score {
+    font-size: 24px;
+    font-weight: bold;
+    color: #db2777;
+    margin-bottom: 16px;
+  }
+
+  #text {
+    font-size: 18px;
+    color: #444;
+    margin-bottom: 20px;
+  }
+
+  .result-info {
+    padding: 25px;
+    background: #fff;
+    border-radius: 16px;
+    text-align: left;
+  }
+
+  .result-info h3 {
+    color: #db2777;
+    margin-top: 0;
+    font-size: 18px;
+  }
+
+  .result-item {
+    padding: 14px 18px;
+    border-left: 3px solid #f9a8d4;
+    background: #fef8fc;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    line-height: 1.6;
+    display: none; /* 默认全部隐藏 */
+  }
+
+  .result-item.active {
+    display: block; /* 仅显示当前等级 */
+  }
+
+  .result-item strong {
+    color: #db2777;
+    font-size: 16px;
+  }
+
+  /* 圆角弹框 */
+  .modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+  }
+  .modal-box {
+    background: #fff;
+    width: 290px;
+    padding: 28px 22px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  }
+  .modal-box p {
+    margin: 0 0 22px;
+    font-size: 15px;
+    color: #333;
+    line-height: 1.5;
+  }
+  .modal-btn {
+    padding: 10px 28px;
+    background: #ec4899;
+    color: #fff;
+    border: none;
+    border-radius: 22px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <p id="modal-text"></p >
+    <button class="modal-btn" onclick="closeModal()">确定</button>
+  </div>
+</div>
+
+<div class="container">
+  <h1>2026马年运势全景测试</h1>
+  <div class="title-desc">事业｜财运｜感情｜状态 一键全测</div>
+
+  <div class="section">
+    <h2>🌿 事业篇</h2>
+    <div class="item" id="q1_item">
+      <div class="q"><span class="star">*</span>1. 马年你更想推进的事业方向是？</div>
+      <div class="options">
+        <label><input type="radio" name="q1" value="5"> A 找靠谱伙伴合作/跨界联盟</label>
+        <label><input type="radio" name="q1" value="3"> B 深耕本职，争取关键任务与授权</label>
+        <label><input type="radio" name="q1" value="1"> C 维持现状，先观察再行动</label>
+      </div>
+    </div>
+    <div class="item" id="q2_item">
+      <div class="q"><span class="star">*</span>2. 面对工作中的烂摊子或不合理请求，你会？</div>
+      <div class="options">
+        <label><input type="radio" name="q2" value="5"> A 明确边界，果断拒绝</label>
+        <label><input type="radio" name="q2" value="3"> B 权衡后，只接能带来价值的部分</label>
+        <label><input type="radio" name="q2" value="1"> C 不好意思拒绝，硬着头皮完成</label>
+      </div>
+    </div>
+    <div class="item" id="q3_item">
+      <div class="q"><span class="star">*</span>3. 上半年你计划如何提升职场可见度？</div>
+      <div class="options">
+        <label><input type="radio" name="q3" value="5"> A 主动争取公开露脸、发布成果</label>
+        <label><input type="radio" name="q3" value="3"> B 靠专业能力默默积累口碑</label>
+        <label><input type="radio" name="q3" value="1"> C 顺其自然，不刻意争取</label>
+      </div>
+    </div>
+    <div class="item" id="q4_item">
+      <div class="q"><span class="star">*</span>4. 下半年你是否做IP变现/副业落地？</div>
+      <div class="options">
+        <label><input type="radio" name="q4" value="5"> A 已规划好，准备推出产品或服务</label>
+        <label><input type="radio" name="q4" value="3"> B 有想法，正在找资源对接</label>
+        <label><input type="radio" name="q4" value="1"> C 没想法，专注主业就好</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>💰 财运篇</h2>
+    <div class="item" id="q5_item">
+      <div class="q"><span class="star">*</span>5. 马年你的收入预期更偏向？</div>
+      <div class="options">
+        <label><input type="radio" name="q5" value="5"> A 正财稳步大涨</label>
+        <label><input type="radio" name="q5" value="3"> B 正财微涨，偏财有惊喜</label>
+        <label><input type="radio" name="q5" value="1"> C 收入稳定，无明显增长</label>
+      </div>
+    </div>
+    <div class="item" id="q6_item">
+      <div class="q"><span class="star">*</span>6. 面对借钱或高风险投资，你会？</div>
+      <div class="options">
+        <label><input type="radio" name="q6" value="5"> A 坚决拒绝，守住钱包</label>
+        <label><input type="radio" name="q6" value="3"> B 小额帮忙，不碰高风险</label>
+        <label><input type="radio" name="q6" value="1"> C 不好意思拒绝，尽量满足</label>
+      </div>
+    </div>
+    <div class="item" id="q7_item">
+      <div class="q"><span class="star">*</span>7. 你计划如何管理马年收入？</div>
+      <div class="options">
+        <label><input type="radio" name="q7" value="5"> A 工资到账先储蓄，强制攒钱</label>
+        <label><input type="radio" name="q7" value="3"> B 合理分配，消费与储蓄兼顾</label>
+        <label><input type="radio" name="q7" value="1"> C 随心花，不做规划</label>
+      </div>
+    </div>
+    <div class="item" id="q8_item">
+      <div class="q"><span class="star">*</span>8. 下半年偏财机会你更倾向？</div>
+      <div class="options">
+        <label><input type="radio" name="q8" value="5"> A 人脉变现、社群合作</label>
+        <label><input type="radio" name="q8" value="3"> B 旧物变现、小额兼职</label>
+        <label><input type="radio" name="q8" value="1"> C 不参与，专注正财</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>❤️ 感情篇</h2>
+    <div class="item" id="q9_item">
+      <div class="q"><span class="star">*</span>9. 马年你对感情的期待是？</div>
+      <div class="options">
+        <label><input type="radio" name="q9" value="5"> A 寻找共同成长的正缘/推进承诺</label>
+        <label><input type="radio" name="q9" value="3"> B 随缘，遇到舒服的人就接触</label>
+        <label><input type="radio" name="q9" value="1"> C 专注自己，暂时不考虑感情</label>
+      </div>
+    </div>
+    <div class="item" id="q10_item">
+      <div class="q"><span class="star">*</span>10. 面对暧昧对象，你会？</div>
+      <div class="options">
+        <label><input type="radio" name="q10" value="5"> A 明确态度，设置考察期</label>
+        <label><input type="radio" name="q10" value="3"> B 慢慢接触，看对方投入度</label>
+        <label><input type="radio" name="q10" value="1"> C 快速投入，怕错过机会</label>
+      </div>
+    </div>
+    <div class="item" id="q11_item">
+      <div class="q"><span class="star">*</span>11. 有伴的你想和伴侣一起做？</div>
+      <div class="options">
+        <label><input type="radio" name="q11" value="5"> A 共同规划未来（购房、创业）</label>
+        <label><input type="radio" name="q11" value="3"> B 一起提升，解锁新相处模式</label>
+        <label><input type="radio" name="q11" value="1"> C 维持现状，平淡相处</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>🧘 健康&状态篇</h2>
+    <div class="item" id="q12_item">
+      <div class="q"><span class="star">*</span>12. 马年你最需关注的健康是？</div>
+      <div class="options">
+        <label><input type="radio" name="q12" value="5"> A 睡眠、内分泌与肾脏</label>
+        <label><input type="radio" name="q12" value="3"> B 情绪内耗引发的焦虑</label>
+        <label><input type="radio" name="q12" value="1"> C 体力不足，容易疲惫</label>
+      </div>
+    </div>
+    <div class="item" id="q13_item">
+      <div class="q"><span class="star">*</span>13. 面对内耗纠结，你会？</div>
+      <div class="options">
+        <label><input type="radio" name="q13" value="5"> A 快速决定，不追求完美</label>
+        <label><input type="radio" name="q13" value="3"> B 找朋友倾诉后决定</label>
+        <label><input type="radio" name="q13" value="1"> C 反复纠结，难以抉择</label>
+      </div>
+    </div>
+    <div class="item" id="q14_item">
+      <div class="q"><span class="star">*</span>14. 你如何降火调节状态？</div>
+      <div class="options">
+        <label><input type="radio" name="q14" value="5"> A 游泳、规律作息</label>
+        <label><input type="radio" name="q14" value="3"> B 减少无效社交，留时间独处</label>
+        <label><input type="radio" name="q14" value="1"> C 顺其自然，靠自己调节</label>
+      </div>
+    </div>
+  </div>
+
+  <button onclick="calc()">🧧 计算我的马年运势</button>
+
+  <div id="result">
+    <div class="score">总分：<span id="score">0</span> 分</div>
+    <div id="text"></div>
+    <div class="result-info">
+      <h3>📊 你的专属运势详解</h3>
+      <!-- 三个结果项，默认隐藏，仅当前分数对应的显示 -->
+      <div class="result-item" id="res-high">
+        <strong>乘风而上·全年开挂 ✨</strong><br>
+        马年是你近三年最顺的一年！事业合作运拉满，贵人主动上门。财运正财大涨，感情易遇正缘，果断不内耗。
+      </div>
+      <div class="result-item" id="res-mid">
+        <strong>稳中有进·价值兑现 🌸</strong><br>
+        先稳后飞，稳步上升。事业深耕有口碑，财运以正财为主，感情重质量，守住节奏就能兑现价值。
+      </div>
+      <div class="result-item" id="res-low">
+        <strong>蓄力沉淀·静待花开 🌱</strong><br>
+        今年适合沉淀自己。打磨能力、守住钱财、先爱自己，减少内耗，好运自会慢慢靠近。
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const names = ['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','q11','q12','q13','q14'];
+
+  function showModal(msg) {
+    document.getElementById('modal-text').innerText = msg;
+    document.getElementById('modal').style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('modal').style.display = 'none';
+  }
+
+  function calc() {
+    // 清除所有错误样式
+    names.forEach(name => {
+      document.getElementById(name + '_item').classList.remove('error');
+    });
+
+    // 校验未答题
+    for (let i = 0; i < names.length; i++) {
+      const name = names[i];
+      const sel = document.querySelector(`input[name="${name}"]:checked`);
+      if (!sel) {
+        const item = document.getElementById(name + '_item');
+        item.classList.add('error');
+        showModal('⚠️ 题目还没做完哦！\n第' + (i+1) + '题未选择，请完成后再查看运势～');
+        item.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
+
+    // 计算总分
+    let total = 0;
+    names.forEach(name => {
+      total += Number(document.querySelector(`input[name="${name}"]:checked`).value);
+    });
+
+    // 隐藏所有结果项
+    document.getElementById('res-high').classList.remove('active');
+    document.getElementById('res-mid').classList.remove('active');
+    document.getElementById('res-low').classList.remove('active');
+
+    // 根据分数显示对应结果
+    let resTitle = '';
+    if (total >= 60) {
+      resTitle = '<strong>结果：乘风而上·全年开挂 ✨</strong>';
+      document.getElementById('res-high').classList.add('active');
+    } else if (total >= 35) {
+      resTitle = '<strong>结果：稳中有进·价值兑现 🌸</strong>';
+      document.getElementById('res-mid').classList.add('active');
+    } else {
+      resTitle = '<strong>结果：蓄力沉淀·静待花开 🌱</strong>';
+      document.getElementById('res-low').classList.add('active');
+    }
+
+    // 渲染结果
+    document.getElementById('score').textContent = total;
+    document.getElementById('text').innerHTML = resTitle;
+    document.getElementById('result').style.display = 'block';
+  }
+</script>
+</body>
+</html>
